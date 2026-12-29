@@ -1,25 +1,44 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { StudentProvider, useStudent } from './context/StudentContext';
 import { AuthScreen } from './components/auth/AuthScreen';
 import { SyllabusUploadView } from './components/SyllabusUploadView';
-import { SyllabusAnalysisView } from './components/SyllabusAnalysisView';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { Dashboard } from './components/Dashboard';
-import { AITutor } from './components/AITutor';
-import { SubjectsView } from './components/SubjectsView';
-import { AdaptiveStudySession } from './components/AdaptiveStudySession';
-import { QuizView } from './components/QuizView';
-import { RecommendationsView } from './components/RecommendationsView';
-import { LearningPathView } from './components/LearningPathView';
-import { AnalyticsView } from './components/AnalyticsView';
-import { UploadMaterialView } from './components/UploadMaterialView';
-import { ProfileModal } from './components/ProfileModal';
 import { JudgeDemoTour } from './components/JudgeDemoTour';
-import { PreAssessmentView } from './components/PreAssessmentView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AlertCircle, CheckCircle, Info, X, GraduationCap, Sparkles } from 'lucide-react';
+
+const AITutor = lazy(() => import('./components/AITutor').then((m) => ({ default: m.AITutor })));
+const SubjectsView = lazy(() => import('./components/SubjectsView').then((m) => ({ default: m.SubjectsView })));
+const AdaptiveStudySession = lazy(() => import('./components/AdaptiveStudySession').then((m) => ({ default: m.AdaptiveStudySession })));
+const QuizView = lazy(() => import('./components/QuizView').then((m) => ({ default: m.QuizView })));
+const RecommendationsView = lazy(() => import('./components/RecommendationsView').then((m) => ({ default: m.RecommendationsView })));
+const LearningPathView = lazy(() => import('./components/LearningPathView').then((m) => ({ default: m.LearningPathView })));
+const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
+const UploadMaterialView = lazy(() => import('./components/UploadMaterialView').then((m) => ({ default: m.UploadMaterialView })));
+const SyllabusAnalysisView = lazy(() => import('./components/SyllabusAnalysisView').then((m) => ({ default: m.SyllabusAnalysisView })));
+const ProfileModal = lazy(() => import('./components/ProfileModal').then((m) => ({ default: m.ProfileModal })));
+const PreAssessmentView = lazy(() => import('./components/PreAssessmentView').then((m) => ({ default: m.PreAssessmentView })));
+
+const ViewFallback: React.FC = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '320px',
+      color: '#64748B',
+      fontSize: '0.92rem',
+      fontWeight: 600
+    }}
+  >
+    Loading view...
+  </div>
+);
 
 const AppContent: React.FC = () => {
   const { activeTab, notification, clearNotification } = useStudent();
@@ -111,7 +130,9 @@ const AppContent: React.FC = () => {
 
         {/* View Content */}
         <main style={{ flex: 1, overflowY: 'auto' }}>
-          {renderActiveTab()}
+          <Suspense fallback={<ViewFallback />}>
+            {renderActiveTab()}
+          </Suspense>
         </main>
 
         {/* Floating Judge Demo Stepper */}
