@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Flame, Star, Play, RotateCcw, User, Sparkles, ChevronDown, LogOut, Settings, ShieldCheck } from 'lucide-react';
+import { Flame, Star, Play, RotateCcw, ChevronDown, LogOut, Settings } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import { useAuth } from '../context/AuthContext';
 import { LearningStyle } from '../types';
@@ -10,7 +10,6 @@ export const Header: React.FC = () => {
     setPreferredStyle,
     setActiveTab,
     resetToDefault,
-    judgeDemoStep,
     setJudgeDemoStep
   } = useStudent();
 

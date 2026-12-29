@@ -11,13 +11,12 @@ import {
   UploadCloud,
   Settings,
   GraduationCap,
-  Sparkles,
-  Award
+  Sparkles
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 
 export const Sidebar: React.FC = () => {
-  const { activeTab, setActiveTab, student } = useStudent();
+  const { activeTab, setActiveTab } = useStudent();
 
   const navItems = [
     { id: 'dashboard', label: 'Home', icon: Home, badge: null },
