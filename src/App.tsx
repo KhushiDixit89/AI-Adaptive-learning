@@ -18,6 +18,7 @@ import { UploadMaterialView } from './components/UploadMaterialView';
 import { ProfileModal } from './components/ProfileModal';
 import { JudgeDemoTour } from './components/JudgeDemoTour';
 import { PreAssessmentView } from './components/PreAssessmentView';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { AlertCircle, CheckCircle, Info, X, GraduationCap, Loader2, Sparkles } from 'lucide-react';
 
 const AppContent: React.FC = () => {
@@ -248,10 +249,12 @@ const AppRoot: React.FC = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <StudentProvider>
-        <AppRoot />
-      </StudentProvider>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <StudentProvider>
+          <AppRoot />
+        </StudentProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
