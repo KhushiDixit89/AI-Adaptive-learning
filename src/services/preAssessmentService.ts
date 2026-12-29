@@ -1440,7 +1440,6 @@ export function generateGroundedQuestionFromSlice(
   // If we have factual sentences from the chapter's content slice, use them to form authentic questions
   if (sentences.length >= 3) {
     const keySentence = sentences[counter % sentences.length];
-    const words = keySentence.split(/\s+/);
 
     if (difficulty === 'easy') {
       const question = `According to the discussion on "${topic}" in ${chapter.chapterName}, which of the following is correct?`;

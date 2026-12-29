@@ -3,9 +3,6 @@ import {
   BoardType,
   StreamType,
   CurriculumChapter,
-  SubjectData,
-  LearningStyle,
-  PedagogicalStyleContent,
   CurriculumLessonContent
 } from '../types';
 import { ADDITIONAL_CURRICULUM_CHAPTERS } from './curriculumExpanded';
@@ -1148,7 +1145,6 @@ export function generateCurriculumLesson(
 
   const tTitle = topic.title.toLowerCase();
   const chTitle = chapter.title.toLowerCase();
-  const subName = chapter.subject.toLowerCase();
 
   // -------------------------------------------------------------
   // SPECIALIZED PEDAGOGY: IRRATIONAL NUMBERS & NUMBER SYSTEMS
