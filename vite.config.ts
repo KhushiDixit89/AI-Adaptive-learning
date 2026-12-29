@@ -605,6 +605,19 @@ Generic rules: avoid generic fluff, be specific to the student's assessed perfor
         }
       }
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom'],
+            'supabase-vendor': ['@supabase/supabase-js'],
+            'pdf-vendor': ['pdfjs-dist'],
+            'mammoth-vendor': ['mammoth'],
+            'icons-vendor': ['lucide-react', 'canvas-confetti']
+          }
+        }
+      }
+    },
     server: {
       port: 3009,
       strictPort: false,
