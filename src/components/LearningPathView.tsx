@@ -4,16 +4,13 @@ import {
   Lock,
   Play,
   RotateCcw,
-  Sparkles,
   ArrowDown,
-  ArrowRight,
-  Target,
-  Award
+  ArrowRight
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 
 export const LearningPathView: React.FC = () => {
-  const { learningPath, student, setActiveTab, setActiveSubject, setTopicContext } = useStudent();
+  const { learningPath, setActiveTab, setTopicContext } = useStudent();
 
   const handleLaunchTopic = (node: any) => {
     setTopicContext(node.subject, node.title, node.title);

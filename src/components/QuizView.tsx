@@ -3,35 +3,25 @@ import confetti from 'canvas-confetti';
 import {
   HelpCircle,
   CheckCircle2,
-  XCircle,
   ArrowRight,
   RotateCcw,
   Sparkles,
   AlertTriangle,
-  Award,
   BookOpen,
   ChevronRight,
   ChevronLeft,
-  Clock,
   Timer,
-  Zap,
-  Check,
-  TrendingUp,
-  BarChart2,
-  FileQuestion,
-  FastForward
+  Zap
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import {
-  SubjectType,
-  QuizQuestion,
   QuizResult,
   DifficultyLevel,
   QuizMode,
   QuestionResponseLog,
   TimedQuizAnalytics
 } from '../types';
-import { getQuizQuestions, getChapters } from '../services/curriculumService';
+import { getQuizQuestions } from '../services/curriculumService';
 import { calculateAdaptiveQuizTimer, determineStudentPace } from '../services/quizEngine';
 
 export const QuizView: React.FC = () => {
@@ -65,7 +55,7 @@ export const QuizView: React.FC = () => {
   // Mode and Timer configuration
   const [quizMode, setQuizMode] = useState<QuizMode>('practice');
   const [isTimerEnabled, setIsTimerEnabled] = useState<boolean>(true);
-  
+
   // Adaptive timer durations dynamically derived from grade, subject, difficulty, and student pace
   const [totalTimeLimit, setTotalTimeLimit] = useState<number>(adaptiveTimerConfig.totalSeconds);
   const [timeRemaining, setTimeRemaining] = useState<number>(adaptiveTimerConfig.totalSeconds);
@@ -74,13 +64,13 @@ export const QuizView: React.FC = () => {
   // Question navigation and response tracking
   const [currentQIndex, setCurrentQIndex] = useState<number>(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  
+
   // Per-question response log tracking
   const [questionLogs, setQuestionLogs] = useState<QuestionResponseLog[]>([]);
   const [questionAnswers, setQuestionAnswers] = useState<
     Record<number, { selectedIndex: number | null; isCorrect: boolean; timeSpent: number; skipped: boolean }>
   >({});
-  
+
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const questionStartTimeRef = useRef<number>(Date.now());
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -325,7 +315,7 @@ export const QuizView: React.FC = () => {
     const avgResponseTime = times.length > 0
       ? Math.round(times.reduce((a, b) => a + b, 0) / times.length)
       : Math.round(totalTimeUsed / Math.max(1, answeredEntries.length));
-    
+
     const fastestResponse = times.length > 0 ? Math.min(...times) : avgResponseTime;
     const slowestResponse = times.length > 0 ? Math.max(...times) : avgResponseTime;
 
@@ -544,7 +534,7 @@ export const QuizView: React.FC = () => {
         }}>
           <HelpCircle size={32} />
         </div>
-        
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <span style={{
             fontSize: '0.8rem',
@@ -635,8 +625,8 @@ export const QuizView: React.FC = () => {
           background: isSuccess
             ? 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)'
             : isWarning
-            ? 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)'
-            : 'linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%)',
+              ? 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)'
+              : 'linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%)',
           border: isSuccess ? '1.5px solid #A7F3D0' : isWarning ? '1.5px solid #FED7AA' : '1.5px solid #C7D2FE'
         }}>
           <span style={{ fontSize: '2.4rem', marginBottom: '6px', display: 'block' }}>
