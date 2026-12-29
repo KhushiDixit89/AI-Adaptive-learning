@@ -12,7 +12,6 @@ import {
   LearningPathNode,
   ActivityItem,
   QuizResult,
-  SyllabusFile,
   ParsedMaterial,
   PreAssessmentResult,
   PreAssessmentQuestion,
@@ -424,7 +423,6 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
         let storagePath = '';
         let publicUrl = '';
-        let extractedText = `Syllabus for ${subjectKey}. Covered units: ${mockCurriculum[subjectKey as SubjectType]?.topics?.join(', ')}`;
 
         // Attempt Supabase Storage Upload if file object is present and supabase is configured
         if (fileData.file && supabase) {
@@ -453,7 +451,7 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
                   { body: { filePath: fileName } }
                 );
                 if (extractionData?.text) {
-                  extractedText = extractionData.text;
+                  // Remote extraction succeeded; local PDF parser remains primary below
                 }
               } catch (funcErr) {
                 console.warn('PDF text extraction edge function skipped, using fallback parsing:', funcErr);
@@ -469,7 +467,6 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
           try {
             // Extract raw text from PDF
             const { rawText } = await extractTextFromPDF(fileData.file);
-            extractedText = rawText;
 
             // Use AI-powered syllabus parser to extract chapters and generate exam-focused topics
             const parsedSyllabus = parseSyllabusWithAI(rawText, subjectKey as SubjectType);
@@ -826,7 +823,7 @@ export const StudentProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     // 3.5. Evaluate Timed Quiz / Exam Challenge Intelligence
     if (result.timedQuizAnalytics) {
-      const { averageResponseTime, speedCategory, performanceInsight, recommendedNextStep } =
+      const { averageResponseTime, speedCategory } =
         result.timedQuizAnalytics;
 
       if (accuracy >= 80 && speedCategory === 'slow') {
