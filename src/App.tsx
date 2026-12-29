@@ -19,7 +19,7 @@ import { ProfileModal } from './components/ProfileModal';
 import { JudgeDemoTour } from './components/JudgeDemoTour';
 import { PreAssessmentView } from './components/PreAssessmentView';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { AlertCircle, CheckCircle, Info, X, GraduationCap, Loader2, Sparkles } from 'lucide-react';
+import { AlertCircle, CheckCircle, Info, X, GraduationCap, Sparkles } from 'lucide-react';
 
 const AppContent: React.FC = () => {
   const { activeTab, notification, clearNotification } = useStudent();
@@ -91,6 +91,8 @@ const AppContent: React.FC = () => {
               <span>{notification.message}</span>
             </div>
             <button
+              type="button"
+              aria-label="Dismiss notification"
               onClick={clearNotification}
               style={{
                 background: 'transparent',
