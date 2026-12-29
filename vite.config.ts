@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
   const openaiModel = env.OPENAI_MODEL || process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
   return {
+    base: process.env.VITE_BASE_PATH || '/',
     plugins: [
       react(),
       {
