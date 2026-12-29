@@ -7,7 +7,9 @@ const DEFAULT_TESTS = [
   'tests/preAssessmentPipeline.test.mjs',
   'tests/assessmentScoringService.test.mjs',
   'tests/quizEngine.test.mjs',
-  'tests/reminderService.test.mjs'
+  'tests/reminderService.test.mjs',
+  'tests/curriculumService.test.mjs',
+  'tests/aiTutorHandler.test.mjs'
 ];
 
 const requested = process.argv.slice(2);

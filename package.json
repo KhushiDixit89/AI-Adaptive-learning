@@ -13,7 +13,8 @@
     "test:scoring": "node scripts/run-tests.mjs tests/assessmentScoringService.test.mjs",
     "test:quiz": "node scripts/run-tests.mjs tests/quizEngine.test.mjs",
     "test:reminders": "node scripts/run-tests.mjs tests/reminderService.test.mjs",
-    "test:tutor": "node scripts/run-tests.mjs tests/test-ai-tutor.mjs"
+    "test:curriculum": "node scripts/run-tests.mjs tests/curriculumService.test.mjs",
+    "test:tutor": "node scripts/run-tests.mjs tests/aiTutorHandler.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
