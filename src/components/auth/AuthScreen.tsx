@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { LoginForm } from './LoginForm';
 import { SignUpForm } from './SignUpForm';
 import { ForgotPasswordModal } from './ForgotPasswordModal';
-import { GraduationCap, Sparkles, BrainCircuit, Target, BookOpen, Bot, Award, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Sparkles, BrainCircuit, Target, Bot } from 'lucide-react';
 
 export const AuthScreen: React.FC = () => {
   const [authView, setAuthView] = useState<'login' | 'signup' | 'forgot-password'>('login');

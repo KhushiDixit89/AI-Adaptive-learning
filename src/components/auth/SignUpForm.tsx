@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight, Loader2, Check, CheckCircle2, Info } from 'lucide-react';
+import { User, Mail, Eye, EyeOff, AlertCircle, ArrowRight, Loader2, Check, CheckCircle2, Info } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { DifficultyLevel, SubjectType } from '../../types';
 

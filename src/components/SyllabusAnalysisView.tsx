@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useStudent } from '../context/StudentContext';
-import { useAuth } from '../context/AuthContext';
 import { SubjectType } from '../types';
 import {
   BookOpen,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react';
 
 export const SyllabusAnalysisView: React.FC = () => {
-  const { user } = useAuth();
   const { student, setActiveTab, setActiveSubject, activeSubject } = useStudent();
   const [isLoading, setIsLoading] = useState(false);
 
