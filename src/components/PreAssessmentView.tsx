@@ -1,20 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles,
-  HelpCircle,
   Clock,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
   BrainCircuit,
-  BookOpen,
   Loader2,
   UploadCloud,
   Layers,
   Award,
   ShieldCheck,
-  RotateCcw,
   Info,
   Filter,
   CheckSquare,
@@ -24,16 +21,12 @@ import { useStudent } from '../context/StudentContext';
 import {
   PreAssessmentQuestion,
   ExtractedChapter,
-  SubjectType,
-  PreAssessmentResult,
-  AllowedContentMap
+  SubjectType
 } from '../types';
 import {
   extractChaptersFromMaterial,
   generateCombinedQuestions,
-  buildAllowedContentMap,
   validateAssessmentSession,
-  ChapterQuestionAllocation,
   TARGET_PRE_ASSESSMENT_QUESTIONS,
   getStoredGeminiKey
 } from '../services/preAssessmentService';
@@ -59,10 +52,8 @@ export const PreAssessmentView: React.FC = () => {
   const [phase, setPhase] = useState<'intro' | 'loading' | 'active' | 'result'>('intro');
   const [loadingMessage, setLoadingMessage] = useState('Analyzing syllabus materials...');
   const [chaptersBySubject, setChaptersBySubject] = useState<Record<SubjectType, ExtractedChapter[]>>({} as any);
-  const [allocations, setAllocations] = useState<ChapterQuestionAllocation[]>([]);
   const [questions, setQuestions] = useState<PreAssessmentQuestion[]>([]);
   const [isDemoMode, setIsDemoMode] = useState(false);
-  const [allowedContentMap, setAllowedContentMap] = useState<AllowedContentMap | null>(null);
 
   // Subject and Chapter Selection State (Strict Hard Filter)
   const [selectedSubjects, setSelectedSubjects] = useState<SubjectType[]>([]);
@@ -297,7 +288,6 @@ export const PreAssessmentView: React.FC = () => {
       const {
         questions: genQuestions,
         isDemoMode: qDemoFlag,
-        allocations: allocs,
         allowedMap
       } = await generateCombinedQuestions(
         filteredChaptersBySubject,
@@ -312,8 +302,6 @@ export const PreAssessmentView: React.FC = () => {
         console.warn('Assessment validation warnings:', sessionCheck.reasons);
       }
 
-      setAllowedContentMap(allowedMap);
-      setAllocations(allocs || []);
       setQuestions(genQuestions);
       setIsDemoMode(qDemoFlag);
 
@@ -401,7 +389,6 @@ export const PreAssessmentView: React.FC = () => {
     setCurrentIdx(0);
     setAnswers({});
     setTotalSeconds(0);
-    setAllowedContentMap(null);
   };
 
   const formatTimer = (totalSec: number) => {

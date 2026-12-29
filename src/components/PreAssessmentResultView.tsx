@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Sparkles,
-  Award,
   CheckCircle2,
   XCircle,
   Clock,
@@ -12,14 +11,11 @@ import {
   ChevronUp,
   AlertTriangle,
   Lightbulb,
-  TrendingUp,
   BrainCircuit,
-  Info,
-  Layers,
   Target
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
-import { PreAssessmentResult, LearningGapItem, RecommendedNextAction } from '../types';
+import { PreAssessmentResult, RecommendedNextAction } from '../types';
 
 interface PreAssessmentResultViewProps {
   result: PreAssessmentResult;
