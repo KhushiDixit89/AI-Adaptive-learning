@@ -3,10 +3,7 @@ import {
   Sparkles,
   ChevronRight,
   ChevronLeft,
-  X,
-  CheckCircle2,
-  PlayCircle,
-  Award
+  X
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 

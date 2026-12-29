@@ -3,15 +3,9 @@ import {
   User,
   Camera,
   CheckCircle2,
-  Sparkles,
   Save,
-  LogIn,
-  KeyRound,
-  Mail,
-  ArrowRight,
   Shield,
   LogOut,
-  Clock,
   Check,
   GraduationCap,
   Bell
@@ -22,7 +16,7 @@ import { LearningStyle, ClassLevel, BoardType, StreamType, DifficultyLevel } fro
 import { getAvailableSubjects, normalizeGrade } from '../services/curriculumService';
 
 export const ProfileModal: React.FC = () => {
-  const { student, updateProfile, setAcademicProfile, setActiveTab, reminderSettings, updateReminderSettings } = useStudent();
+  const { student, updateProfile, setAcademicProfile, reminderSettings, updateReminderSettings } = useStudent();
   const { user, logout } = useAuth();
   const [activeSubView, setActiveSubView] = useState<'profile' | 'reminders' | 'account'>('profile');
 
