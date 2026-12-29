@@ -9,7 +9,9 @@ const DEFAULT_TESTS = [
   'tests/quizEngine.test.mjs',
   'tests/reminderService.test.mjs',
   'tests/curriculumService.test.mjs',
-  'tests/aiTutorHandler.test.mjs'
+  'tests/aiTutorHandler.test.mjs',
+  'tests/aiSyllabusParser.test.mjs',
+  'tests/pdfExtractor.test.mjs'
 ];
 
 const requested = process.argv.slice(2);

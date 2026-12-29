@@ -14,7 +14,9 @@
     "test:quiz": "node scripts/run-tests.mjs tests/quizEngine.test.mjs",
     "test:reminders": "node scripts/run-tests.mjs tests/reminderService.test.mjs",
     "test:curriculum": "node scripts/run-tests.mjs tests/curriculumService.test.mjs",
-    "test:tutor": "node scripts/run-tests.mjs tests/aiTutorHandler.test.mjs"
+    "test:tutor": "node scripts/run-tests.mjs tests/aiTutorHandler.test.mjs",
+    "test:parser": "node scripts/run-tests.mjs tests/aiSyllabusParser.test.mjs",
+    "test:pdf": "node scripts/run-tests.mjs tests/pdfExtractor.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
