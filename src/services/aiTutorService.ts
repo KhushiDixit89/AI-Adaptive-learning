@@ -400,7 +400,7 @@ export function detectQuestionTopic(
  */
 export function generateFollowUpQuestions(
   topicName: string,
-  subject: SubjectType,
+  _subject: SubjectType,
   hasUploadedDoc = false
 ): string[] {
   if (hasUploadedDoc) {
@@ -772,10 +772,10 @@ export async function generateTutorAnswer(
 function generateMathAnswer(
   question: string,
   style: LearningStyle,
-  gradeLevel?: ClassLevel | string,
-  board?: BoardType,
-  stream?: StreamType,
-  difficulty?: DifficultyLevel,
+  _gradeLevel?: ClassLevel | string,
+  _board?: BoardType,
+  _stream?: StreamType,
+  _difficulty?: DifficultyLevel,
   crossNotice?: string,
   followUps?: string[]
 ): NonNullable<TutorMessage['structuredResponse']> {
@@ -945,12 +945,12 @@ function generateMathAnswer(
  */
 function generateProgrammingAnswer(
   question: string,
-  topic: string,
+  _topic: string,
   style: LearningStyle,
-  gradeLevel?: ClassLevel | string,
-  board?: BoardType,
-  stream?: StreamType,
-  difficulty?: DifficultyLevel,
+  _gradeLevel?: ClassLevel | string,
+  _board?: BoardType,
+  _stream?: StreamType,
+  _difficulty?: DifficultyLevel,
   crossNotice?: string,
   followUps?: string[]
 ): NonNullable<TutorMessage['structuredResponse']> {
@@ -1242,7 +1242,7 @@ function generateConceptualAnswer(
   gradeLevel?: ClassLevel | string,
   board?: BoardType,
   stream?: StreamType,
-  difficulty?: DifficultyLevel,
+  _difficulty?: DifficultyLevel,
   crossNotice?: string,
   followUps?: string[]
 ): NonNullable<TutorMessage['structuredResponse']> {

@@ -215,7 +215,7 @@ export function extractTableOfContents(lines: string[]): { entries: ExtractedToc
  * The uploaded PDF is the primary source of truth.
  * NEVER adds chapters from external curriculum memory when document text is provided.
  */
-export function extractChaptersFromText(text: string, subject?: SubjectType): string[] {
+export function extractChaptersFromText(text: string, _subject?: SubjectType): string[] {
   // If no text was provided at all (cold start without file upload)
   if (!text || !text.trim()) {
     return [];
@@ -611,7 +611,7 @@ export function parseSyllabusWithAI(
 /**
  * Fallback syllabus parse when no document was uploaded (cold start only)
  */
-export function getFallbackSyllabusParse(subject: SubjectType): ParsedSyllabus {
+export function getFallbackSyllabusParse(_subject: SubjectType): ParsedSyllabus {
   return {
     chapters: [],
     rawText: ''
