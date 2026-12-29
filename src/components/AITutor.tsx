@@ -3,7 +3,6 @@ import {
   Send,
   Sparkles,
   Bot,
-  User,
   Trash2,
   Copy,
   Check,
@@ -14,12 +13,10 @@ import {
   AlertCircle,
   Lightbulb,
   CheckCircle2,
-  BookOpen,
-  Code2,
   Key
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
-import { SubjectType, LearningStyle, TutorMessage } from '../types';
+import { LearningStyle, TutorMessage } from '../types';
 import { generateTutorAnswer } from '../services/aiTutorService';
 
 export const AITutor: React.FC = () => {
@@ -29,7 +26,6 @@ export const AITutor: React.FC = () => {
     setActiveSubject,
     setPreferredStyle,
     uploadedMaterial,
-    uploadState,
     removeUploadedMaterial,
     processAndSetFile,
     subjects,

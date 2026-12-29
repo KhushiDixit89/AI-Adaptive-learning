@@ -1,15 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Lightbulb,
-  FileText,
-  HelpCircle,
   Sparkles,
   Bot,
-  Layers,
-  ChevronRight,
   AlertTriangle,
   Bookmark
 } from 'lucide-react';
@@ -335,12 +330,12 @@ export const AdaptiveStudySession: React.FC = () => {
                       borderRadius: '999px',
                       backgroundColor:
                         student.preferredStyle === 'Simple' ? '#ECFDF5' :
-                        student.preferredStyle === 'Analogy' ? '#FEF3C7' :
-                        student.preferredStyle === 'Visual' ? '#EEF2FF' : '#F5F3FF',
+                          student.preferredStyle === 'Analogy' ? '#FEF3C7' :
+                            student.preferredStyle === 'Visual' ? '#EEF2FF' : '#F5F3FF',
                       color:
                         student.preferredStyle === 'Simple' ? '#059669' :
-                        student.preferredStyle === 'Analogy' ? '#D97706' :
-                        student.preferredStyle === 'Visual' ? '#4F46E5' : '#7C3AED'
+                          student.preferredStyle === 'Analogy' ? '#D97706' :
+                            student.preferredStyle === 'Visual' ? '#4F46E5' : '#7C3AED'
                     }}>
                       {student.preferredStyle} Mode Active
                     </span>
