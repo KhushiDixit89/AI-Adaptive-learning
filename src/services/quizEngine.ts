@@ -5,11 +5,9 @@ import {
   QuizResult,
   StudentPace,
   AdaptiveTimerConfig,
-  ClassLevel,
   SubjectType
 } from '../types';
 import { QUIZ_QUESTIONS } from '../data/quizQuestions';
-import { CURRICULUM_CHAPTERS } from '../data/curriculum';
 import {
   validateSubjectContext,
   chapterMatches,

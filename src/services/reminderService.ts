@@ -4,8 +4,7 @@ import {
   QuizResult,
   SubjectData,
   StudyReminder,
-  ReminderSettings,
-  ReminderType
+  ReminderSettings
 } from '../types';
 
 export const REMINDER_SETTINGS_STORAGE_KEY = 'gurumitra_reminder_settings';
@@ -62,7 +61,7 @@ export function recordReminderDismissal(id: string): void {
     const state = loadReminderState();
     state.dismissedIds[id] = Date.now();
     localStorage.setItem(REMINDER_STATE_STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 export function recordReminderSnooze(id: string, duration: 'later_today' | 'tomorrow'): void {
@@ -71,7 +70,7 @@ export function recordReminderSnooze(id: string, duration: 'later_today' | 'tomo
     const hours = duration === 'later_today' ? 3 : 24;
     state.snoozedUntil[id] = Date.now() + hours * 60 * 60 * 1000;
     localStorage.setItem(REMINDER_STATE_STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 export function isReminderActive(id: string): boolean {

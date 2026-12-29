@@ -72,30 +72,6 @@ function cleanJsonString(str: string): string {
 }
 
 /**
- * Extracts text from an OpenAI Responses API response object
- */
-function extractTextFromResponse(res: any): string {
-  if (typeof res?.output_text === 'string' && res.output_text) {
-    return res.output_text;
-  }
-  if (Array.isArray(res?.output)) {
-    for (const item of res.output) {
-      if (item?.type === 'message' && Array.isArray(item?.content)) {
-        for (const c of item.content) {
-          if (c?.type === 'output_text' && typeof c?.text === 'string') {
-            return c.text;
-          }
-          if (typeof c?.text === 'string') {
-            return c.text;
-          }
-        }
-      }
-    }
-  }
-  return '';
-}
-
-/**
  * Parses model JSON into the rich GuruMitra structured response format
  */
 function parseModelJsonResponse(
@@ -124,16 +100,16 @@ function parseModelJsonResponse(
       followUpQuestions: Array.isArray(parsed.followUpQuestions) && parsed.followUpQuestions.length > 0
         ? parsed.followUpQuestions
         : [
-            `Can you give another example of this?`,
-            `How does this apply to exams?`,
-            `Test my understanding with another question`
-          ],
+          `Can you give another example of this?`,
+          `How does this apply to exams?`,
+          `Test my understanding with another question`
+        ],
       practiceQuestion: parsed.practiceQuestion && typeof parsed.practiceQuestion === 'object' && parsed.practiceQuestion.question
         ? {
-            question: parsed.practiceQuestion.question,
-            options: Array.isArray(parsed.practiceQuestion.options) ? parsed.practiceQuestion.options : undefined,
-            answer: parsed.practiceQuestion.answer || 'Check above solution.'
-          }
+          question: parsed.practiceQuestion.question,
+          options: Array.isArray(parsed.practiceQuestion.options) ? parsed.practiceQuestion.options : undefined,
+          answer: parsed.practiceQuestion.answer || 'Check above solution.'
+        }
         : undefined
     };
   } catch (err) {

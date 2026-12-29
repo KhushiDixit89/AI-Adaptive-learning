@@ -17,7 +17,6 @@ import {
   SUBJECT_METADATA,
   generateCurriculumLesson
 } from '../data/curriculum';
-import { QUIZ_QUESTIONS } from '../data/quizQuestions';
 import {
   getQuizForTopic,
   generateQuizQuestionsForTopic,
@@ -65,7 +64,7 @@ export function getAvailableSubjects(
 ): SubjectData[] {
   const normGrade = normalizeGrade(grade);
   const boardStructure = CURRICULUM_STRUCTURE[normGrade]?.[board] || CURRICULUM_STRUCTURE['Class 9']['CBSE'];
-  
+
   // For Class 6-10, stream is always 'Not applicable'
   const isSenior = normGrade === 'Class 11' || normGrade === 'Class 12';
   const effectiveStream: StreamType = isSenior ? (stream === 'Not applicable' ? 'Science' : stream) : 'Not applicable';
@@ -239,16 +238,16 @@ export function topicMatches(qTopic?: string, targetTopic?: string): boolean {
   // 1. Triangles / Geometry vs Number Systems / Irrational Numbers
   if (qClean.includes('triangle') && !tClean.includes('triangle')) return false;
   if (tClean.includes('triangle') && !qClean.includes('triangle')) return false;
-  if ((qClean.includes('irrational') || qClean.includes('rational')) && 
-      (!tClean.includes('irrational') && !tClean.includes('rational') && !tClean.includes('number'))) return false;
-  if ((tClean.includes('irrational') || tClean.includes('rational')) && 
-      (!qClean.includes('irrational') && !qClean.includes('rational') && !qClean.includes('number'))) return false;
+  if ((qClean.includes('irrational') || qClean.includes('rational')) &&
+    (!tClean.includes('irrational') && !tClean.includes('rational') && !tClean.includes('number'))) return false;
+  if ((tClean.includes('irrational') || tClean.includes('rational')) &&
+    (!qClean.includes('irrational') && !qClean.includes('rational') && !qClean.includes('number'))) return false;
 
   // 2. Motion vs Functional Groups / Carbon
-  if ((qClean.includes('motion') || qClean.includes('velocity')) && 
-      (tClean.includes('carbon') || tClean.includes('functional') || tClean.includes('alcohol'))) return false;
-  if ((tClean.includes('motion') || tClean.includes('velocity')) && 
-      (qClean.includes('carbon') || qClean.includes('functional') || qClean.includes('alcohol'))) return false;
+  if ((qClean.includes('motion') || qClean.includes('velocity')) &&
+    (tClean.includes('carbon') || tClean.includes('functional') || tClean.includes('alcohol'))) return false;
+  if ((tClean.includes('motion') || tClean.includes('velocity')) &&
+    (qClean.includes('carbon') || qClean.includes('functional') || qClean.includes('alcohol'))) return false;
 
   // 3. Binary Trees vs Algorithms / Other CS
   if (qClean.includes('tree') && !tClean.includes('tree')) return false;
