@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, CheckCircle, Target, Award, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import { SubjectType } from '../types';
 

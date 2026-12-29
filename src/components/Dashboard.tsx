@@ -1,22 +1,10 @@
 import React from 'react';
 import {
   ArrowRight,
-  Flame,
-  CheckCircle2,
   Clock,
   Sparkles,
-  TrendingUp,
-  Award,
-  AlertCircle,
-  HelpCircle,
-  BookOpen,
-  Atom,
-  Lightbulb,
-  ShieldCheck,
   Target,
-  GraduationCap,
-  X,
-  Bell
+  GraduationCap
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import { getTodaysLesson, getChapters } from '../services/curriculumService';
