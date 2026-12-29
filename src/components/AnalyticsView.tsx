@@ -1,26 +1,16 @@
 import React from 'react';
 import {
-  BarChart3,
   TrendingUp,
   CheckCircle2,
-  Calendar,
-  Flame,
-  Award,
-  Sparkles,
-  ArrowUpRight,
-  PieChart,
-  Clock,
   Timer,
   Zap,
-  Gauge,
-  AlertCircle,
-  ArrowRight
+  Gauge
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import { determineStudentPace } from '../services/quizEngine';
 
 export const AnalyticsView: React.FC = () => {
-  const { student, subjects, activities, lastQuizResult, setActiveTab, startQuizForCurrentTopic } = useStudent();
+  const { student, subjects, lastQuizResult, setActiveTab, startQuizForCurrentTopic } = useStudent();
 
   // Weekly study activity mock
   const weeklyDays = [

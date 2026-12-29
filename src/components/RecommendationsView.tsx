@@ -1,14 +1,8 @@
 import React from 'react';
 import {
-  Sparkles,
   Clock,
   ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  Calendar,
-  BookOpen,
-  Bot,
-  Layers
+  CheckCircle2
 } from 'lucide-react';
 import { useStudent } from '../context/StudentContext';
 import { RecommendationItem } from '../types';
@@ -19,9 +13,7 @@ export const RecommendationsView: React.FC = () => {
     studyPlan,
     toggleStudyPlanItem,
     setActiveTab,
-    setActiveSubject,
-    setTopicContext,
-    student
+    setTopicContext
   } = useStudent();
 
   const handleStartRecommendation = (rec: RecommendationItem) => {
