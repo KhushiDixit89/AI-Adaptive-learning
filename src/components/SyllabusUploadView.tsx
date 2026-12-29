@@ -6,10 +6,10 @@ import {
   FileText,
   CheckCircle2,
   X,
-  ArrowRight,
   Loader2,
   SkipForward,
-  BookOpen
+  BookOpen,
+  AlertCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStudent } from '../context/StudentContext';
@@ -57,19 +57,22 @@ export const SyllabusUploadView: React.FC = () => {
   const [skippedSubjects, setSkippedSubjects] = useState<Set<string>>(new Set());
   const [isCompleting, setIsCompleting] = useState(false);
   const [dragActive, setDragActive] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = (file: File, subject: SubjectType) => {
+    setUploadError(null);
+
     // Only accept PDF format
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
     if (!isPdf) {
-      alert('Only PDF files are supported. Please select a .pdf file.');
+      setUploadError('Only PDF files are supported. Please select a .pdf file.');
       return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      alert('File size exceeds 10MB limit. Please choose a smaller file.');
+      setUploadError('File size exceeds 10MB limit. Please choose a smaller file.');
       return;
     }
 
@@ -274,7 +277,11 @@ export const SyllabusUploadView: React.FC = () => {
             return (
               <button
                 key={subject}
-                onClick={() => setActiveSubjectTab(subject)}
+                type="button"
+                onClick={() => {
+                  setUploadError(null);
+                  setActiveSubjectTab(subject);
+                }}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -308,6 +315,47 @@ export const SyllabusUploadView: React.FC = () => {
 
         {/* Upload Card */}
         <div className="card" style={{ padding: '40px', marginBottom: '28px' }}>
+          {uploadError && (
+            <div
+              role="alert"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                padding: '12px 16px',
+                marginBottom: '20px',
+                borderRadius: '12px',
+                backgroundColor: '#FEF2F2',
+                border: '1.5px solid #FECACA',
+                color: '#991B1B',
+                fontSize: '0.9rem',
+                fontWeight: 600
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <AlertCircle size={18} color="#EF4444" />
+                <span>{uploadError}</span>
+              </div>
+              <button
+                type="button"
+                aria-label="Dismiss error"
+                onClick={() => setUploadError(null)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '2px'
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
           {getSubjectStatus(activeSubjectTab) === 'uploaded' && syllabusFiles[activeSubjectTab] ? (
             // File Uploaded State
             <div>
@@ -375,6 +423,8 @@ export const SyllabusUploadView: React.FC = () => {
                   </div>
                 </div>
                 <button
+                  type="button"
+                  aria-label={`Remove uploaded file for ${activeSubjectTab}`}
                   onClick={() => handleRemoveFile(activeSubjectTab)}
                   style={{
                     width: '32px',
