@@ -449,8 +449,8 @@ Every question MUST test ONLY the concepts and topics of the chapters listed bel
 
 QUESTION ALLOCATION ACROSS CHAPTERS & DIFFICULTY:
 ${chapterAllocations && Array.isArray(chapterAllocations) && chapterAllocations.length > 0
-  ? JSON.stringify(chapterAllocations, null, 2)
-  : `Total Questions: ${targetTotalQuestions}. Evenly distribute questions across all ${chapters.length} chapters with approximately ~30% Easy, ~45% Moderate, and ~25% Difficult overall.`}
+                    ? JSON.stringify(chapterAllocations, null, 2)
+                    : `Total Questions: ${targetTotalQuestions}. Evenly distribute questions across all ${chapters.length} chapters with approximately ~30% Easy, ~45% Moderate, and ~25% Difficult overall.`}
 
 DIVERSITY & COGNITIVE QUESTION TYPES TO SPAN ACROSS QUESTIONS:
 Use these genuine school examination question styles:
@@ -569,7 +569,9 @@ Return ONLY a valid JSON object matching this schema:
     "Step 2: Specific practice recommendation",
     "Step 3: Target reassessment milestone"
   ]
-}Generic rules: avoid generic fluff, be specific to the student's assessed performance.`;
+}
+
+Generic rules: avoid generic fluff, be specific to the student's assessed performance.`;
 
                 const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${effectiveModel}:generateContent?key=${effectiveApiKey}`;
                 const apiRes = await fetch(geminiUrl, {
